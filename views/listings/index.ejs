@@ -1,0 +1,122 @@
+<% layout("layouts/boilerplate") %>
+<div class="nav-fil">
+  <div class="nav-filters-wrapper">
+    <button class="scroll-btn left">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <div class="nav-filters">
+      <div class="scrollable">
+        <div class="nav-item">
+          <i class="fa-solid fa-fire icon"></i>
+          <p>Trending</p>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-door-closed icon"></i>
+          <p>Rooms</p>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-fire icon"></i>
+          <p>Arctic</p>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-door-closed icon"></i>
+          <p>Forest</p>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-fire icon"></i>
+          <p>Mountain</p>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-door-closed icon"></i>
+          <p>Beach</p>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-fire icon"></i>
+          <p>Cruise</p>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-door-closed icon"></i>
+          <p>Yurt</p>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-fire icon"></i>
+          <p>Camping</p>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-door-closed icon"></i>
+          <p>Wildlife</p>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-fire icon"></i>
+          <p>City</p>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-door-closed icon"></i>
+          <p>Rural</p>
+        </div>
+        <div class="nav-item">
+          <i class="fa-solid fa-fire icon"></i>
+          <p>Trending</p>
+        </div>
+      </div>
+    </div>
+    <button class="scroll-btn right">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <div class="form-check form-switch">
+    <input
+      class="form-check-input"
+      type="checkbox"
+      role="switch"
+      id="switchCheckDefault"
+    />
+    <label class="form-check-label" for="switchCheckDefault"
+      >Show Pricing With Taxes</label
+    >
+  </div>
+</div>
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+  <% for (let listing of allListings) { %>
+  <div class="col mb-4">
+    <div class="card h-100 listing-card">
+      <a href="/listings/<%= listing._id%>" class="listing-link">
+        <img
+          src="<%= listing.image.url || 'https://plus.unsplash.com/premium_photo-1722795239761-42d289aef43c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' %>"
+          class="card-img-top"
+          alt="listing_image"
+          style="height: 20rem"
+        />
+        <div class="card-img-overlay"></div>
+        <div class="card-body">
+          <b><h5 class="card-title"><%= listing.title %></h5></b>
+          <p class="card-text">
+            <b>Price:</b> &#8377; <%= listing.price.toLocaleString("en-IN")
+            %>/night <br />
+            <i class="tax-info"> &nbsp;+18% GST</i>
+          </p>
+          <p class="card-text">
+            <%= listing.location %>, <%= listing.country %>
+          </p>
+        </div>
+      </a>
+    </div>
+  </div>
+  <% } %>
+</div>
+
+<script>
+  let TaxSwitch = document.getElementById("switchCheckDefault");
+  TaxSwitch.addEventListener("click", () => {
+    let taxInfo = document.getElementsByClassName("tax-info");
+    for (info of taxInfo) {
+      if (info.style.display != "inline") {
+        info.style.display = "inline";
+      } else {
+        info.style.display = "none";
+      }
+    }
+  });
+</script>

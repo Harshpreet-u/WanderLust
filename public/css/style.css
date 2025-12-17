@@ -1,0 +1,219 @@
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  flex: 1;
+}
+
+/* Navbar Styling */
+.navbar {
+  height: 5rem;
+  background-color: white;
+}
+
+.fa-regular {
+  color: #fe424d;
+  font-size: 2rem;
+}
+
+.nav-link {
+  color: #222222 !important;
+}
+
+/* Footer Styling */
+.f-info-links a {
+  text-decoration: none;
+  color: #222222;
+}
+
+.f-info-links a:hover {
+  text-decoration: underline;
+}
+
+.f-info-links,
+.f-info-socials,
+.f-info-brand {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.f-info-socials i {
+  font-size: 1.25rem;
+  margin-right: 1rem;
+}
+
+.f-info {
+  text-align: center;
+  height: 8rem;
+  background-color: #ebebeb;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: space-evenly;
+}
+
+/* Cards Styling(from index.js) */
+.listing-card {
+  border: none !important;
+  margin-bottom: 2rem;
+}
+
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+
+.card-body {
+  padding: 0 !important;
+}
+
+.card-text {
+  font-weight: 400 !important;
+}
+
+.listing-link {
+  text-decoration: none;
+  color: #000;
+}
+
+/* Card Effects */
+.card-img-overlay {
+  opacity: 0;
+}
+
+.card-img-overlay:hover {
+  opacity: 0.2;
+  background-color: #fff;
+}
+
+/* create listing(new.ejs) */
+.add-btn {
+  background-color: #fe424d !important;
+  border: none !important;
+}
+
+.edit-btn {
+  background-color: #fe424d !important;
+  border: none !important;
+}
+
+/* Show Page */
+.show-img {
+  height: 30vh;
+}
+
+/* edit and delete button(edit.ejs) */
+.btns {
+  display: flex;
+}
+
+.show-card {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* map */
+#map {
+  height: 400px;
+  width: 80vh;
+}
+
+.nav-filters-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 90vh; /* Or use 60vw for horizontal width */
+}
+
+.scroll-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  z-index: 2;
+  padding: 8px;
+  transition: all 0.3s ease;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #333;
+  opacity: 0.6;
+}
+
+.scroll-btn:hover {
+  transform: translateY(-50%) scale(1.2);
+  background: transparent;
+  color: #000;
+}
+
+.scroll-btn.left {
+  /* position: absolute; */
+  left: 0;
+}
+
+.scroll-btn.right {
+  /* position: absolute; */
+  right: 0;
+}
+
+.nav-filters {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  flex: 1;
+  background: #fff;
+  white-space: nowrap;
+  position: relative;
+  /* padding: 1rem; */
+  margin: 1.5rem;
+  margin-left: 0.5;
+  scrollbar-width: none;
+}
+
+.navbar-filters::-webkit-scrollbar {
+  display: none;;
+}
+
+/* .navbar-filters::-webkit-scrollbar-thumb {
+  background: #aaa;
+  border-radius: 4px;
+} */
+
+
+.scrollable {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-item {
+  text-align: center;
+  flex-shrink: 0;
+  margin: 0.7rem;
+  opacity: 0.7;
+}
+
+.nav-item:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+
+.icon {
+  font-size: 24px;
+  display: block;
+}
+
+.nav-item p {
+    font-size: 0.7rem;
+}
+
+.nav-fil {
+    display: inline;
+}
